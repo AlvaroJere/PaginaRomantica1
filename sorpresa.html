@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Trivia Especial ❤️</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            background: #fff0f3;
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        /* Contenedor de imagen con altura fija y recorte inteligente */
+        .img-container {
+            width: 100%;
+            height: 350px; /* Altura ideal para fotos verticales y horizontales */
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+        .img-pregunta {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Recorta la imagen para que rellene el espacio perfectamente */
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .quiz-body { padding: 2rem; }
+
+        h2 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 2.5rem; }
+
+        .btn-option {
+            background: #f8f9fa;
+            border: 2px solid #ff4d6d;
+            color: #ff4d6d;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 15px;
+            transition: 0.3s;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-option:hover {
+            background: #ff4d6d;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        #final-message { display: none; padding: 2rem; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-card" id="quiz-container">
+        <div class="img-container">
+            <img id="quiz-image" src="" class="img-pregunta" alt="Recuerdo">
+        </div>
+
+        <div class="quiz-body" id="quiz-content">
+            <h2 id="titulo-pregunta">Cargando...</h2>
+            <p id="texto-pregunta" class="fs-5 mb-4"></p>
+            
+            <div id="opciones-container"></div>
+        </div>
+
+        <div id="final-message">
+            <h2>¡Lo lograste, amor! 🏆</h2>
+            <p class="mt-4">Eres la mejor compañera de vida. Gracias por este 1 año y 2 meses.</p>
+            <div class="img-container rounded-4 my-3">
+                <img src="img/1000096899.jpg" class="img-pregunta" alt="Nosotros">
+            </div>
+            <p class="fw-bold" style="color: #ff4d6d;">¡Feliz 2do San Valentín!</p>
+        </div>
+    </div>
+
+    <script>
+        const preguntas = [
+            {
+                titulo: "Nuestros inicios",
+                q: "¿En qué mes fue nuestro primer beso?",
+                img: "img/1000092137 (1).jpg", // Usamos la misma foto o la que prefieras
+                options: ["Octubre", "Noviembre", "Diciembre"],
+                correct: 1 // Noviembre
+            },
+            {
+                titulo: "Lo que sentimos",
+                q: "¿Qué fue lo primero que pensaste al conocerme?",
+                img: "img/1000096901.jpg", // Puedes cambiarla por otra foto vuestra
+                options: ["¡Qué guapo!", "Qué chico tan lindo", "Él es el indicado"],
+                correct: "todas"
+            },
+            {
+                titulo: "Nuestro futuro",
+                q: "¿Cuál será el nombre de nuestros futuros hijos?",
+                img: "img/1000093594.jpg", // AQUÍ VA LA FOTO DE LOS NIÑOS
+                options: ["Mateo y Elena", "Ian y Alma", "Lucas y Sofía"],
+                correct: 1 // Ian y Alma
+            }
+        ];
+
+        let current = 0;
+
+        function loadQuiz() {
+            const data = preguntas[current];
+            document.getElementById("quiz-image").src = data.img;
+            document.getElementById("titulo-pregunta").innerText = data.titulo;
+            document.getElementById("texto-pregunta").innerText = data.q;
+            
+            const container = document.getElementById("opciones-container");
+            container.innerHTML = "";
+
+            data.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "btn-option";
+                btn.innerText = opt;
+                btn.onclick = () => check(index);
+                container.appendChild(btn);
+            });
+        }
+
+        function check(index) {
+            const data = preguntas[current];
+            if (data.correct === "todas" || index === data.correct) {
+                current++;
+                if (current < preguntas.length) {
+                    loadQuiz();
+                } else {
+                    showFinal();
+                }
+            } else {
+                alert("¡Casi! Inténtalo de nuevo, mi vida ❤️");
+            }
+        }
+
+        function showFinal() {
+            document.getElementById("quiz-content").style.display = "none";
+            document.querySelector(".img-container").style.display = "none";
+            document.getElementById("final-message").style.display = "block";
+            
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+        }
+
+        loadQuiz();
+    </script>
+</body>
+</html>

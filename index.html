@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro 2do San Valentín ❤️</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --love-color: #ff4d6d;
+            --soft-pink: #fff0f3;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--soft-pink);
+            overflow-x: hidden;
+        }
+
+        .hero {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        /* REEMPLAZA 'tu-foto-principal.jpg' con tu mejor foto juntos */
+        background: linear-gradient(rgba(255, 77, 109, 0.2), rgba(0, 0, 0, 0.4)), 
+                    url('tu-foto-principal.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* Efecto Parallax */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* El resplandor (Glow) detrás del texto */
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%);
+        pointer-events: none;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px); /* Efecto de desenfoque de cristal */
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 3rem;
+        border-radius: 30px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        animation: fadeInDown 1.5s ease-out;
+    }
+
+    .hero-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: clamp(3rem, 10vw, 6rem); /* Se adapta al tamaño de pantalla */
+        color: white;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 77, 109, 0.5);
+        margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+        font-family: 'Quicksand', sans-serif;
+        font-weight: 300;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.9);
+        text-transform: uppercase;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 5rem; }
+
+        /* Contador */
+        #contador {
+            background: white;
+            padding: 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            margin-top: -50px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .time-unit { font-weight: bold; color: var(--love-color); font-size: 1.5rem; }
+
+        /* Cartas Interactivas */
+        .reason-card {
+            cursor: pointer;
+            transition: transform 0.4s;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            background: var(--love-color);
+            color: white;
+        }
+
+        .btn-love {
+            background-color: var(--love-color);
+            color: white;
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-love:hover {
+            background-color: #ff758f;
+            transform: scale(1.1);
+        }
+        .img-love-ajustada {
+        width: 100%;
+        height: 500px; /* Ajusta esta altura según prefieras */
+        object-fit: cover; /* Esto evita que la imagen se estire o se vea rara */
+        object-position: center; /* Centra el enfoque de la foto */
+        border: 5px solid white; /* Un marco elegante */
+        transition: transform 0.5s ease;
+    }
+
+    .img-love-ajustada:hover {
+        transform: scale(1.02); /* Un ligero zoom al pasar el mouse */
+    }
+    
+    /* Efecto de sombra suave para que resalte del fondo rosa */
+    .shadow-custom {
+        box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15) !important;
+    }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="glass-card">
+                    <h1 class="hero-title">Nuestra Historia</h1>
+                    <p class="hero-subtitle fs-4">1 año, 2 meses y una vida por delante</p>
+                    <div class="mt-4">
+                        <span style="color: white; font-size: 1.5rem;">❤️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div class="container">
+        <div id="contador" class="text-center mx-auto col-md-8">
+            <h3 class="mb-4">Llevamos haciendo nuestra historia durante...</h3>
+            <div class="row">
+                <div class="col"><span id="days" class="time-unit"></span><br>Días</div>
+                <div class="col"><span id="hours" class="time-unit"></span><br>Horas</div>
+                <div class="col"><span id="minutes" class="time-unit"></span><br>Minutos</div>
+                <div class="col"><span id="seconds" class="time-unit"></span><br>Segundos</div>
+            </div>
+        </div>
+
+        <section class="py-5 mt-5">
+            <div class="row align-items:center">
+                <div class="col-md-6">
+                    <h2 class="display-4 fw-bold mb-4" style="color: var(--love-color);">1 año y 2 meses...</h2>
+                    <p class="lead">Parece poco cuando se dice rápido, pero son 425 días de risas, de aprender el uno del otro y de construir este hogar que somos tú y yo. Este es nuestro segundo San Valentín, y cada vez estoy más convencido de que eres mi persona favorita.</p>
+                    <p>Gracias por la paciencia, por los besos que me brindas y por ser mi mejor amiga.</p>
+                </div>
+                <div class="col-md-6 d-flex align-items-center justify-content-center">
+                    <div class="position-relative">
+                        <img src="img/1000092137 (1).jpg" 
+                        class="img-fluid rounded-5 shadow-custom img-love-ajustada" 
+                        alt="Nosotros">
+                            <div class="position-absolute bottom-0 end-0 m-4 bg-white rounded-circle p-2 shadow" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                ❤️
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <h2 class="text-center mb-5 font-dancing">3 cosas que amo de nosotros</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="reason-card shadow-sm">
+                        <p>Cómo me haces reír incluso cuando tengo un mal día.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="reason-card shadow-sm">
+                        <p>La forma en la que me amas y demuestras amor.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="reason-card shadow-sm">
+                        <p>Los planes simples que contigo se vuelven extraordinarios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center py-5">
+            <a href="sorpresa.html" class="btn-love shadow" onclick="lanzarAmor()">¡Haz clic para una sorpresa!</a>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 text-muted">
+        <p>Hecho con ❤️ para la niña más linda del mundo</p>
+    </footer>
+
+    <script>
+        // Función para el contador (Ajusta tu fecha aquí)
+        const fechaInicio = new Date("December 11, 2024 00:00:00").getTime(); // Cambia esta fecha a la real
+
+        setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = ahora - fechaInicio;
+
+            document.getElementById("days").innerHTML = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerHTML = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerHTML = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerHTML = Math.floor((distancia % (1000 * 60)) / 1000);
+        }, 1000);
+
+        // Función Confetti
+        function lanzarAmor() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff758f', '#c9184a']
+            });
+        }
+    </script>
+</body>
+</html>
